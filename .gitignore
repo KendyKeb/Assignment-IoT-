@@ -1,0 +1,33 @@
+# PlatformIO build output
+**/.pio/
+**/.pioenvs/
+**/.piolibdeps/
+
+# Python environments and caches
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Runtime data
+*.log
+/Gateway/data/*
+!/Gateway/data/.gitkeep
+/Infrastructure/mosquitto/data/
+/Infrastructure/mosquitto/log/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
