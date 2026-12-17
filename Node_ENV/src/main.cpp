@@ -1,56 +1,40 @@
 #include <Arduino.h>
-#include <Adafruit_NeoPixel.h>
 
-#define NEO_PIN 45
-#define LED_COUNT 1 
-#define LED_PIN 48
+#include "communications/EnvEspNow.h"
+#include "sensors/Dht20Sensor.h"
 
-void task_neo_blinky(void *pvParameters){
+namespace {
 
-    Adafruit_NeoPixel strip(LED_COUNT, NEO_PIN, NEO_GRB + NEO_KHZ800);
-    strip.begin();
+constexpr unsigned long sampleIntervalMs = 2000;
+constexpr unsigned long espNowRetryIntervalMs = 5000;
+bool espNowReady = false;
+unsigned long lastEspNowRetryMs = 0;
 
-    strip.clear();
-    strip.show();
-
-    while(1) {
-      // RED
-      strip.setPixelColor(0, strip.Color(255, 0, 0)); 
-      strip.show();
-      vTaskDelay(1000);
-
-      // GREEN
-      strip.setPixelColor(0, strip.Color(0, 255, 0));
-      strip.show();
-      vTaskDelay(2000);
-
-      // BLUE
-      strip.setPixelColor(0, strip.Color(0, 0, 255));
-      strip.show();
-      vTaskDelay(2000);
-    }
-}
-
-void task_led_blinky(void *pvParameters) {
-  pinMode(LED_PIN, OUTPUT); 
-
-  while (1) {
-    digitalWrite(LED_PIN, HIGH);
-    vTaskDelay(1500);
-        
-    digitalWrite(LED_PIN, LOW);
-    vTaskDelay(500);
-  }
-}
+} // namespace
 
 void setup() {
-  // put your setup code here, to run once for task creation
-  Serial.begin(115200);
-  xTaskCreate(task_led_blinky , "LED Control", 2048, NULL, 2, NULL);
-  xTaskCreate(task_neo_blinky, "NEO Control", 2048, NULL, 2, NULL);
+    Serial.begin(115200);
+    delay(1000);
+    Serial.println(beginDht20() ? "Sensor OK" : "Sensor initialization failed");
+    lastEspNowRetryMs = millis() - espNowRetryIntervalMs;
 }
 
 void loop() {
-  // Serial.println("Hello Custom Board");
-  // delay(1000);
+    const unsigned long now = millis();
+    if (!espNowReady && now - lastEspNowRetryMs >= espNowRetryIntervalMs) {
+        lastEspNowRetryMs = now;
+        espNowReady = beginEnvEspNow();
+    }
+
+    EnvReading reading{};
+    if (readDht20(reading)) {
+        Serial.printf("Temperature: %.1f C | Humidity: %.1f %%\r\n", reading.temperatureC,
+                      reading.humidityPercent);
+        if (espNowReady) {
+            sendEnvReading(reading);
+        }
+    } else {
+        Serial.println("Sensor read failed");
+    }
+    delay(sampleIntervalMs);
 }
