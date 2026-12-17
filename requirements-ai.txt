@@ -1,0 +1,6 @@
+# Optional laptop AI runtime; install AFTER root requirements.txt.
+# CPU works; GPU requires a compatible PyTorch installation.
+ultralytics>=8.3,<9
+# YuNet/SFace are in the main objdetect module; use one cv2 wheel.
+opencv-python>=4.9,<5
+numpy>=1.26,<3

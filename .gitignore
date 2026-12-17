@@ -19,9 +19,12 @@ htmlcov/
 .env.*
 !.env.example
 !.env.sample
+/Gateway/config/config.local.json
+/Infrastructure/mosquitto/private/
 
 # Runtime data
 *.log
+/Gateway/data/
 /Gateway/data/*
 !/Gateway/data/.gitkeep
 /Infrastructure/mosquitto/data/
@@ -31,3 +34,13 @@ htmlcov/
 .DS_Store
 Thumbs.db
 Desktop.ini
+/Gateway/models/*.onnx
+/Gateway/models/*.pt
+/Gateway/models/*.partial
+
+# Per-network firmware settings (copy Shared/network_config.example.h)
+/Shared/network_config.h
+
+# Editor settings (keep the PlatformIO extension recommendation)
+**/.vscode/*
+!**/.vscode/extensions.json

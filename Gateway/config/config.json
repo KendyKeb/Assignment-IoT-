@@ -1,0 +1,52 @@
+{
+  "mqtt": {
+    "host": "127.0.0.1",
+    "port": 1883,
+    "username": "iot_group",
+    "client_id": "btl-gateway-local-v1",
+    "keepalive": 60,
+    "qos": 1
+  },
+  "devices": {
+    "env": "env-01",
+    "door": "door-01"
+  },
+  "gateway": {
+    "ack_timeout_seconds": 10,
+    "request_max_age_seconds": 60,
+    "max_payload_bytes": 8192,
+    "queue_maxsize": 500,
+    "device_online_timeout_seconds": 90
+  },
+  "storage": {
+    "database_path": "Gateway/data/gateway.sqlite3"
+  },
+  "coreiot": {
+    "enabled": false,
+    "host": "app.coreiot.io",
+    "port": 1883,
+    "tls": false,
+    "protocol": "MQTTv311",
+    "gateway_name": "Laptop_Gateway",
+    "client_id": "btl-laptop-gateway-coreiot",
+    "keepalive": 60,
+    "publish_timeout_seconds": 5,
+    "flush_interval_seconds": 1,
+    "outbox_batch_size": 5,
+    "rpc_queue_maxsize": 100,
+    "devices": {
+      "env-01": "YoloUNO_Env",
+      "door-01": "YoloUNO_Door"
+    }
+  },
+  "ai": {
+    "enabled": false,
+    "camera_index": 0,
+    "person_confidence": 0.5,
+    "face_threshold": 0.45,
+    "sample_frames": 3,
+    "min_known_frames": 2,
+    "frame_spacing_seconds": 0.15,
+    "max_trigger_age_seconds": 30
+  }
+}
