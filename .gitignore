@@ -24,6 +24,7 @@ htmlcov/
 
 # Runtime data
 *.log
+/Gateway/data/
 /Gateway/data/*
 !/Gateway/data/.gitkeep
 /Infrastructure/mosquitto/data/
@@ -43,5 +44,3 @@ Desktop.ini
 # Editor settings (keep the PlatformIO extension recommendation)
 **/.vscode/*
 !**/.vscode/extensions.json
-/Gateway/data/*
-!/Gateway/data/.gitkeep
