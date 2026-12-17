@@ -17,7 +17,7 @@ class YoloPersonDetector:
         from ultralytics import YOLO  # optional heavy dependency, imported on demand
         model_file = Path(model_path)
         if not model_file.is_file():
-            raise FileNotFoundError(f"YOLOv8n weights missing: {model_file}. See Gateway/README_AI.md")
+            raise FileNotFoundError(f"YOLOv8n weights missing: {model_file}. Run: python -m Gateway.tools.setup_ai_models")
         self.model = YOLO(str(model_file))
         self.confidence = float(confidence)
 

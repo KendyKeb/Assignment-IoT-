@@ -43,7 +43,7 @@ def main() -> None:
                 try:
                     preview = read_preview()
                 except (OSError, ValueError):
-                    self.send_json(503, {"error": "Chưa đọc được ảnh camera."})
+                    self.send_json(503, {"error": "Cannot read the camera preview."})
                     return
                 self.send_json(200, preview)
                 return
@@ -51,13 +51,13 @@ def main() -> None:
                 self.send_error(404)
                 return
             if not db.path.is_file():
-                self.send_json(503, {"error": "Hãy chạy Gateway để tạo cơ sở dữ liệu."})
+                self.send_json(503, {"error": "Start the Gateway first to create the database."})
                 return
             try:
                 snapshot = db.dashboard_snapshot(devices["env"], devices["door"])
             except sqlite3.Error as error:
                 self.log_error("Cannot read Gateway database: %s", error)
-                self.send_json(503, {"error": "Chưa đọc được dữ liệu từ Gateway."})
+                self.send_json(503, {"error": "Cannot read data from the Gateway."})
                 return
             snapshot["device_online_timeout_seconds"] = settings["gateway"]["device_online_timeout_seconds"]
             self.send_json(200, snapshot)
@@ -75,14 +75,14 @@ def main() -> None:
                 self.send_error(403)
                 return
             if self.headers.get_content_type() != "application/json":
-                self.send_json(415, {"error": "Cần gửi dữ liệu JSON."})
+                self.send_json(415, {"error": "Expected a JSON body."})
                 return
             try:
                 length = int(self.headers.get("Content-Length", "0"))
             except ValueError:
                 length = 0
             if not 0 < length <= 8_000_000:
-                self.send_json(413, {"error": "Ảnh chụp quá lớn hoặc thiếu dữ liệu."})
+                self.send_json(413, {"error": "The upload is empty or too large."})
                 return
             self.connection.settimeout(15)
             if self.path == "/api/camera/seen":
@@ -92,10 +92,10 @@ def main() -> None:
                         raise ValueError
                     cleared = dismiss_preview(captured_at)
                 except (ValueError, AttributeError):
-                    self.send_json(400, {"error": "Thiếu thời điểm ảnh."})
+                    self.send_json(400, {"error": "Missing photo timestamp."})
                     return
                 except OSError:
-                    self.send_json(503, {"error": "Chưa ẩn được ảnh."})
+                    self.send_json(503, {"error": "Could not hide the photo."})
                     return
                 self.send_json(200, {"cleared": cleared})
                 return
@@ -107,14 +107,14 @@ def main() -> None:
                 self.send_json(400, {"error": str(error)})
                 return
             except (ImportError, FileNotFoundError):
-                self.send_json(503, {"error": "Cần cài thư viện AI và tải model trước khi lưu khuôn mặt."})
+                self.send_json(503, {"error": "Install the AI packages and download the models before enrolling faces."})
                 return
             except (OSError, RuntimeError):
-                self.send_json(503, {"error": "Chưa lưu được khuôn mặt. Kiểm tra model và quyền ghi dữ liệu."})
+                self.send_json(503, {"error": "Could not save the face. Check the models and write access to Gateway/data."})
                 return
             except Exception:
                 self.log_error("Face enrollment failed")
-                self.send_json(500, {"error": "Xử lý ảnh thất bại. Hãy kiểm tra model AI."})
+                self.send_json(500, {"error": "Image processing failed. Check the AI models."})
                 return
             self.send_json(200, {"count": count})
 

@@ -1,6 +1,6 @@
 """Minimal MQTT v1 topic and payload contract for the local gateway.
 
-This is a proposed group contract; TV1/TV2 must align firmware before real-node tests.
+Node_DOOR publishes the telemetry, state and door-event topics and subscribes to home/<device>/cmd; home/ai/event is produced inside the Gateway.
 """
 from __future__ import annotations
 

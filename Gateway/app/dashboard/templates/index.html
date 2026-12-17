@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Giám sát nhà thông minh</title>
+<title>Smart home monitor</title>
 <style>
   :root {
     color-scheme: light;
@@ -88,74 +88,74 @@
 <header>
   <div class="top">
     <span class="brand">IoT Gateway</span>
-    <span id="connection" role="status">Đang tải dữ liệu…</span>
+    <span id="connection" role="status">Loading data…</span>
   </div>
 </header>
 <main>
-  <h1>Giám sát nhà thông minh</h1>
-  <section class="metrics" aria-label="Số đo mới nhất">
+  <h1>Smart home monitor</h1>
+  <section class="metrics" aria-label="Latest readings">
     <article class="card metric temperature">
-      <h2>Nhiệt độ</h2>
+      <h2>Temperature</h2>
       <p class="value"><span id="temperature">—</span><span class="unit">°C</span></p>
-      <p class="stamp" id="temperature-stamp" role="status">Chưa có số đo</p>
+      <p class="stamp" id="temperature-stamp" role="status">No reading yet</p>
     </article>
     <article class="card metric humidity">
-      <h2>Độ ẩm</h2>
+      <h2>Humidity</h2>
       <p class="value"><span id="humidity">—</span><span class="unit">%</span></p>
-      <p class="stamp" id="humidity-stamp" role="status">Chưa có số đo</p>
+      <p class="stamp" id="humidity-stamp" role="status">No reading yet</p>
     </article>
     <article class="card metric distance">
-      <h2>Khoảng cách</h2>
+      <h2>Distance</h2>
       <p class="value"><span id="distance_cm">—</span><span class="unit">cm</span></p>
-      <p class="stamp" id="distance_cm-stamp" role="status">Chưa có số đo</p>
+      <p class="stamp" id="distance_cm-stamp" role="status">No reading yet</p>
     </article>
   </section>
   <div class="details">
     <section class="card" aria-labelledby="history-title">
       <div class="panel-head">
-        <h2 id="history-title">Sự kiện gần đây</h2>
-        <select id="event-filter" aria-label="Lọc loại sự kiện">
-          <option value="all">Tất cả</option>
-          <option value="home/door/event">Cửa</option>
-          <option value="home/ai/event">Nhận diện</option>
+        <h2 id="history-title">Recent events</h2>
+        <select id="event-filter" aria-label="Filter by event type">
+          <option value="all">All</option>
+          <option value="home/door/event">Door</option>
+          <option value="home/ai/event">Recognition</option>
         </select>
       </div>
-      <p class="history-empty" id="history-empty">Chưa có sự kiện</p>
+      <p class="history-empty" id="history-empty">No events yet</p>
       <div class="history" id="history" hidden>
         <table>
-          <thead><tr><th scope="col">Thời gian</th><th scope="col">Sự kiện</th><th scope="col">Chi tiết</th></tr></thead>
+          <thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Details</th></tr></thead>
           <tbody id="event-rows"></tbody>
         </table>
       </div>
     </section>
   </div>
   <section class="card auto-camera" aria-labelledby="auto-title">
-    <h2 id="auto-title">Camera nhận diện tự động</h2>
-    <p id="auto-state" role="status">Chờ lượt phát hiện tại cửa.</p>
-    <img id="auto-image" alt="Ảnh phát hiện người gần nhất" hidden>
-    <ul id="auto-people" aria-label="Kết quả từng người trong ảnh" hidden></ul>
+    <h2 id="auto-title">Automatic camera recognition</h2>
+    <p id="auto-state" role="status">Waiting for someone at the door.</p>
+    <img id="auto-image" alt="Latest person detection photo" hidden>
+    <ul id="auto-people" aria-label="Result for each person in the photo" hidden></ul>
     <p id="auto-time" hidden></p>
-    <button class="seen" id="auto-seen" type="button" hidden>Đã xem</button>
+    <button class="seen" id="auto-seen" type="button" hidden>Mark as seen</button>
   </section>
   <section class="card enrollment" aria-labelledby="enroll-title">
-    <h2 id="enroll-title">Đăng ký người quen</h2>
-    <p>Chụp 2–3 ảnh rõ mặt, thay đổi góc nhìn nhẹ. Dùng cùng tên sẽ cập nhật ảnh đăng ký của người đó.</p>
+    <h2 id="enroll-title">Enroll a known person</h2>
+    <p>Capture 2–3 clear photos of the face from slightly different angles. Reusing a name updates that person's enrollment.</p>
     <div class="enroll-grid">
-      <video class="camera" id="enroll-video" autoplay muted playsinline aria-label="Xem trước webcam"></video>
+      <video class="camera" id="enroll-video" autoplay muted playsinline aria-label="Webcam preview"></video>
       <div class="enroll-controls">
-        <label>Tên người quen<input id="enroll-name" type="text" maxlength="64" autocomplete="off"></label>
-        <label><input id="enroll-consent" type="checkbox"> Tôi là người trong ảnh hoặc đã được người đó đồng ý đăng ký.</label>
+        <label>Name<input id="enroll-name" type="text" maxlength="64" autocomplete="off"></label>
+        <label><input id="enroll-consent" type="checkbox"> I am the person in the photos or have their consent to enroll them.</label>
         <div class="actions">
-          <button id="camera-open" type="button">Mở camera</button>
-          <button id="camera-capture" type="button" disabled>Chụp ảnh</button>
-          <button id="camera-stop" type="button" disabled>Tắt camera</button>
+          <button id="camera-open" type="button">Open camera</button>
+          <button id="camera-capture" type="button" disabled>Capture</button>
+          <button id="camera-stop" type="button" disabled>Stop camera</button>
         </div>
-        <div class="captures" id="captures" aria-label="Ảnh đã chụp"></div>
+        <div class="captures" id="captures" aria-label="Captured photos"></div>
         <div class="actions">
-          <button id="capture-reset" type="button" disabled>Chụp lại</button>
-          <button class="primary" id="enroll-save" type="button" disabled>Lưu người quen</button>
+          <button id="capture-reset" type="button" disabled>Retake</button>
+          <button class="primary" id="enroll-save" type="button" disabled>Save person</button>
         </div>
-        <p id="enroll-feedback" role="status">Mở camera để bắt đầu.</p>
+        <p id="enroll-feedback" role="status">Open the camera to begin.</p>
       </div>
     </div>
   </section>
@@ -163,24 +163,24 @@
 <script>
   const byId = (id) => document.getElementById(id);
   const metrics = {
-    distance_cm: { source: 'door', label: 'Khoảng cách', unit: 'cm', color: '#0d7169' },
-    temperature: { source: 'env', label: 'Nhiệt độ', unit: '°C', color: '#a85e24' },
-    humidity: { source: 'env', label: 'Độ ẩm', unit: '%', color: '#356aa7' },
+    distance_cm: { source: 'door', label: 'Distance', unit: 'cm', color: '#0d7169' },
+    temperature: { source: 'env', label: 'Temperature', unit: '°C', color: '#a85e24' },
+    humidity: { source: 'env', label: 'Humidity', unit: '%', color: '#356aa7' },
   };
   const eventLabels = {
-    door_triggered: 'Phát hiện gần cửa',
-    person_detected: 'Phát hiện người',
-    no_person: 'Không thấy người',
+    door_triggered: 'Someone near the door',
+    person_detected: 'Person detected',
+    no_person: 'No person found',
   };
   const identityLabels = {
-    known: 'Người quen',
-    unverified: 'Chưa xác minh',
-    no_person: 'Không thấy người',
-    recognition_error: 'Lỗi nhận diện',
+    known: 'Known person',
+    unverified: 'Unverified',
+    no_person: 'No person found',
+    recognition_error: 'Recognition error',
   };
-  const number = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const clock = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  const dateTime = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'medium' });
+  const number = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const dateTime = new Intl.DateTimeFormat('en-GB', { dateStyle: 'short', timeStyle: 'medium' });
   const connection = byId('connection');
   let data = { door: [], env: [], events: [], device_online_timeout_seconds: 90 };
   let dashboardConnected = false;
@@ -196,15 +196,15 @@
       const live = dashboardConnected && available && !stale;
       byId(key).textContent = live ? number.format(latest[key]) : '—';
       stamp.dataset.stale = !dashboardConnected || stale;
-      const lastSeen = Number.isFinite(updated) ? ' · Lần cuối: ' + dateTime.format(updated) : '';
+      const lastSeen = Number.isFinite(updated) ? ' · Last seen: ' + dateTime.format(updated) : '';
       if (!dashboardConnected) {
-        stamp.textContent = 'Mất kết nối Gateway' + lastSeen;
+        stamp.textContent = 'Gateway disconnected' + lastSeen;
       } else if (stale) {
-        stamp.textContent = 'Mất kết nối dữ liệu' + lastSeen;
+        stamp.textContent = 'No recent data' + lastSeen;
       } else if (!available) {
-        stamp.textContent = 'Chưa nhận được số đo';
+        stamp.textContent = 'No reading received yet';
       } else {
-        const label = key === 'distance_cm' && latest.near ? 'Gần cửa' : 'Cập nhật';
+        const label = key === 'distance_cm' && latest.near ? 'Near the door' : 'Updated';
         stamp.textContent = label + ' · ' + clock.format(updated);
       }
     }
@@ -215,12 +215,12 @@
     const events = data.events.filter((event) => filter === 'all' || event.source_topic === filter);
     byId('history').hidden = !events.length;
     byId('history-empty').hidden = Boolean(events.length);
-    byId('history-empty').textContent = filter === 'all' ? 'Chưa có sự kiện' : 'Chưa có sự kiện thuộc loại này';
+    byId('history-empty').textContent = filter === 'all' ? 'No events yet' : 'No events of this type yet';
     const rows = events.map((event) => {
       const row = document.createElement('tr');
       const timestamp = Date.parse(event.event_time);
       const identity = identityLabels[event.identity_status];
-      const prefix = Number.isInteger(event.person_index) ? 'Người ' + event.person_index + ' · ' : '';
+      const prefix = Number.isInteger(event.person_index) ? 'Person ' + event.person_index + ' · ' : '';
       const detail = identity ? prefix + identity :
         (Number.isFinite(event.distance_cm) ? number.format(event.distance_cm) + ' cm' : '—');
       for (const value of [
@@ -243,18 +243,18 @@
     try {
       const response = await fetch('/api/dashboard', { signal: AbortSignal.timeout(4000) });
       const snapshot = await response.json();
-      if (!response.ok) throw new Error(snapshot.error || 'Chưa đọc được Gateway.');
+      if (!response.ok) throw new Error(snapshot.error || 'Cannot read the Gateway.');
       data = snapshot;
       dashboardConnected = true;
       updateMetrics();
       updateEvents();
       connection.dataset.state = 'ready';
-      connection.textContent = 'Đã kết nối dashboard';
+      connection.textContent = 'Dashboard connected';
     } catch (error) {
       dashboardConnected = false;
       updateMetrics();
       connection.dataset.state = 'error';
-      connection.textContent = error.name === 'Error' ? error.message : 'Mất kết nối dashboard';
+      connection.textContent = error.name === 'Error' ? error.message : 'Dashboard disconnected';
     } finally {
       setTimeout(refresh, 1000);
     }
@@ -287,7 +287,7 @@
     byId('captures').replaceChildren(...captures.map((source, index) => {
       const preview = document.createElement('img');
       preview.src = source;
-      preview.alt = 'Ảnh đã chụp ' + (index + 1);
+      preview.alt = 'Captured photo ' + (index + 1);
       return preview;
     }));
     updateCaptureControls();
@@ -296,18 +296,18 @@
   byId('camera-open').addEventListener('click', async () => {
     openingCamera = true;
     updateCaptureControls();
-    feedback.textContent = 'Đang mở camera…';
+    feedback.textContent = 'Opening camera…';
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
       cameraStream = stream;
       video.srcObject = stream;
       await video.play();
-      feedback.textContent = 'Nhìn vào camera rồi bấm Chụp ảnh. Tối đa 5 ảnh.';
+      feedback.textContent = 'Look at the camera, then press Capture. Up to 5 photos.';
     } catch (error) {
       stopCamera();
       feedback.textContent = error.name === 'NotAllowedError'
-        ? 'Hãy cho phép dashboard dùng camera trong trình duyệt.'
-        : 'Chưa mở được camera. Kiểm tra webcam và ứng dụng đang dùng camera.';
+        ? 'Allow the dashboard to use the camera in your browser.'
+        : 'Cannot open the camera. Check the webcam and close other apps using it.';
     } finally {
       openingCamera = false;
       updateCaptureControls();
@@ -323,16 +323,16 @@
     image.getContext('2d').drawImage(video, 0, 0, image.width, image.height);
     captures.push(image.toDataURL('image/jpeg', 0.9));
     showCaptures();
-    feedback.textContent = 'Đã chụp ' + captures.length + ' ảnh.';
+    feedback.textContent = 'Captured ' + captures.length + ' photo(s).';
   });
   byId('camera-stop').addEventListener('click', () => {
     stopCamera();
-    feedback.textContent = 'Đã tắt camera. Bạn có thể lưu ảnh vừa chụp.';
+    feedback.textContent = 'Camera stopped. You can save the captured photos.';
   });
   byId('capture-reset').addEventListener('click', () => {
     captures = [];
     showCaptures();
-    feedback.textContent = 'Đã bỏ ảnh vừa chụp. Bạn có thể chụp lại.';
+    feedback.textContent = 'Photos discarded. You can capture again.';
   });
   byId('enroll-name').addEventListener('input', updateCaptureControls);
   byId('enroll-consent').addEventListener('change', updateCaptureControls);
@@ -343,20 +343,20 @@
     savingEnrollment = true;
     stopCamera();
     updateCaptureControls();
-    feedback.textContent = 'Đang kiểm tra và lưu khuôn mặt…';
+    feedback.textContent = 'Checking and saving the face…';
     try {
       const response = await fetch('/api/enroll', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(request),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Chưa lưu được khuôn mặt.');
+      if (!response.ok) throw new Error(result.error || 'Could not save the face.');
       captures = [];
       showCaptures();
       byId('enroll-consent').checked = false;
-      feedback.textContent = 'Đã lưu ' + result.count + ' ảnh cho ' + request.name + '. Camera đã tắt để Gateway có thể nhận diện.';
+      feedback.textContent = 'Saved ' + result.count + ' photo(s) for ' + request.name + '. The camera is released so the Gateway can use it.';
     } catch (error) {
-      feedback.textContent = error.message || 'Mất kết nối. Hãy thử lưu lại.';
+      feedback.textContent = error.message || 'Connection lost. Please try saving again.';
     } finally {
       savingEnrollment = false;
       updateCaptureControls();
@@ -379,26 +379,26 @@
       const response = await fetch('/api/camera', { signal: AbortSignal.timeout(4000) });
       if (!response.ok) throw new Error();
       const preview = await response.json();
-      const labels = { waiting: 'Chờ lượt phát hiện tại cửa.', processing: 'Camera đang chụp và nhận diện…',
-        known: 'Đã xác minh các khuôn mặt trong lượt chụp', unverified: 'Có người chưa xác minh được trong lượt chụp',
-        no_person: 'Kết quả lần chụp gần nhất · Không thấy người', recognition_error: 'Lượt nhận diện gần nhất gặp lỗi' };
-      const reasons = { camera_unavailable: 'Không mở được webcam. Kiểm tra ứng dụng đang dùng camera.',
-        camera_read_failed: 'Không đọc được ảnh từ webcam.', model_initialization_failed: 'Kiểm tra thư viện và model AI.',
-        inference_failed: 'Xử lý ảnh thất bại.',
-        face_not_visible_or_ambiguous: 'Cần nhìn rõ đúng một khuôn mặt trong vùng người được phát hiện.',
-        no_gallery_match: 'Khuôn mặt chưa khớp ảnh đã đăng ký.',
-        no_consented_enrollment: 'Chưa có dữ liệu người quen đã đăng ký.',
-        insufficient_confirmed_frames: 'Chưa đủ khung hình xác nhận. Hãy giữ mặt rõ trước camera.',
-        frame_analysis_failed: 'Một khung hình bị lỗi khi xử lý.' };
+      const labels = { waiting: 'Waiting for someone at the door.', processing: 'Capturing and recognizing…',
+        known: 'All faces in this capture were verified', unverified: 'Someone in this capture could not be verified',
+        no_person: 'Latest capture · No person found', recognition_error: 'The latest recognition failed' };
+      const reasons = { camera_unavailable: 'Cannot open the webcam. Close other apps using the camera.',
+        camera_read_failed: 'Cannot read a frame from the webcam.', model_initialization_failed: 'Check the AI packages and models.',
+        inference_failed: 'Image processing failed.',
+        face_not_visible_or_ambiguous: 'Exactly one clear face is needed inside the detected person.',
+        no_gallery_match: 'The face does not match any enrolled person.',
+        no_consented_enrollment: 'No enrolled known people yet.',
+        insufficient_confirmed_frames: 'Not enough confirming frames. Keep the face clearly in view.',
+        frame_analysis_failed: 'A frame failed during processing.' };
       const people = preview.people || [];
       const known = people.filter(person => person.status === 'known').length;
       const unknown = people.filter(person => person.status === 'unverified').length;
       const summary = [];
-      if (known) summary.push('Đã nhận diện ' + known + ' người quen');
-      if (unknown) summary.push(unknown + ' người chưa xác minh');
+      if (known) summary.push('Recognized ' + known + ' known person(s)');
+      if (unknown) summary.push(unknown + ' unverified person(s)');
       byId('auto-state').textContent = ['known', 'unverified'].includes(preview.status) && summary.length
         ? summary.join(' · ')
-        : (labels[preview.status] || 'Chờ kết quả') +
+        : (labels[preview.status] || 'Waiting for a result') +
           (reasons[preview.reason] ? ' · ' + reasons[preview.reason] : '');
       if (!preview.image) {
         if (cameraStamp !== null) clearAutoPhoto();
@@ -409,18 +409,18 @@
         byId('auto-image').hidden = false;
         byId('auto-people').replaceChildren(...people.map((person, index) => {
           const row = document.createElement('li');
-          const status = identityLabels[person.status] || 'Đang xử lý';
+          const status = identityLabels[person.status] || 'Processing';
           const reason = reasons[person.reason];
-          row.textContent = 'Người ' + (index + 1) + ' · ' + status + (reason ? ' · ' + reason : '');
+          row.textContent = 'Person ' + (index + 1) + ' · ' + status + (reason ? ' · ' + reason : '');
           return row;
         }));
         byId('auto-people').hidden = false;
-        byId('auto-time').textContent = 'Thấy người lúc ' + dateTime.format(new Date(preview.captured_at));
+        byId('auto-time').textContent = 'Seen at ' + dateTime.format(new Date(preview.captured_at));
         byId('auto-time').hidden = false;
         byId('auto-seen').hidden = false;
       }
     } catch {
-      byId('auto-state').textContent = 'Chưa lấy được ảnh từ Gateway.';
+      byId('auto-state').textContent = 'Cannot get the photo from the Gateway.';
     } finally {
       setTimeout(refreshAutoCamera, 500);
     }
@@ -436,7 +436,7 @@
       if (!response.ok) throw new Error();
       clearAutoPhoto();
     } catch {
-      byId('auto-state').textContent = 'Chưa ẩn được ảnh. Hãy thử lại.';
+      byId('auto-state').textContent = 'Could not hide the photo. Please try again.';
     } finally {
       button.disabled = false;
     }

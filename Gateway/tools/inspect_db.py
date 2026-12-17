@@ -1,4 +1,4 @@
-"""Read local DB without running Flask. From root: python -m Gateway.tools.inspect_db"""
+"""Print rows from the local SQLite database. From root: python -m Gateway.tools.inspect_db"""
 import argparse
 import json
 

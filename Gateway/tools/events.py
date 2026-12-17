@@ -1,4 +1,4 @@
-"""Inspect/filter/acknowledge N06 event history before Flask is available.
+"""Inspect, filter and acknowledge N06 event history from the command line.
 
 From root:
   python -m Gateway.tools.events list --status unverified --unacknowledged

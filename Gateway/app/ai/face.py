@@ -23,7 +23,7 @@ class FaceVerifier:
         cv2, np = _dependencies()
         for path in (yunet_model, sface_model):
             if not Path(path).is_file():
-                raise FileNotFoundError(f'Face model missing: {path}. See Gateway/README_AI.md')
+                raise FileNotFoundError(f'Face model missing: {path}. Run: python -m Gateway.tools.setup_ai_models')
         self.cv2 = cv2
         self.np = np
         self.detector = cv2.FaceDetectorYN.create(str(yunet_model), '', (320, 320), score_threshold=0.85)

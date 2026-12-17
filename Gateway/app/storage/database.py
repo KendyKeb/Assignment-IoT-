@@ -375,7 +375,7 @@ class Database:
                     identity_status: str | None = None,
                     acknowledged: bool | None = None,
                     limit: int = 50) -> list[dict[str, Any]]:
-        """Query persistent N06 events with optional filters (Flask can reuse later)."""
+        """Query persistent N06 events with optional filters."""
         clauses = []
         args: list[Any] = []
         if event_type is not None:
