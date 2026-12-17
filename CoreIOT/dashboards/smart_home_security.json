@@ -439,7 +439,7 @@
                 {
                   "name": "humidity",
                   "type": "timeseries",
-                  "label": "humidity",
+                  "label": "Humidity",
                   "color": "#4caf50",
                   "settings": {
                     "yAxisId": "default",
@@ -1166,7 +1166,7 @@
                 {
                   "name": "identity",
                   "type": "timeseries",
-                  "label": "Nhận diện tại cửa",
+                  "label": "Regconize at door",
                   "color": "#2196f3",
                   "settings": {}
                 }
@@ -1357,7 +1357,7 @@
             "appearance": {
               "type": "outlined",
               "showLabel": true,
-              "label": "LED Đỏ",
+              "label": "LED RED",
               "showIcon": true,
               "icon": "arrow_outward",
               "iconSize": 24,
@@ -1468,7 +1468,7 @@
             "appearance": {
               "type": "outlined",
               "showLabel": true,
-              "label": "LED Xanh",
+              "label": "LED GREEN",
               "showIcon": true,
               "icon": "arrow_outward",
               "iconSize": 24,
@@ -1579,7 +1579,7 @@
             "appearance": {
               "type": "outlined",
               "showLabel": true,
-              "label": "Tắt LED",
+              "label": "TURN OFF LED",
               "showIcon": true,
               "icon": "arrow_outward",
               "iconSize": 24,
