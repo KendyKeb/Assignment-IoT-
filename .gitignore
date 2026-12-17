@@ -39,4 +39,9 @@ Desktop.ini
 
 # Per-network firmware settings (copy Shared/network_config.example.h)
 /Shared/network_config.h
-/.codegraph/
+
+# Editor settings (keep the PlatformIO extension recommendation)
+**/.vscode/*
+!**/.vscode/extensions.json
+/Gateway/data/*
+!/Gateway/data/.gitkeep
